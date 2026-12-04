@@ -13,7 +13,7 @@ export const PROFILE: ProfileInfo = {
   location: 'Gandhinagar, India',
   phone: '+91-7096310692',
   email: 'rahulcse129@gmail.com',
-  linkedin: 'https://linkedin.com/in/rahul-pal-b28b9727b',
+  linkedin: 'https://www.linkedin.com/in/rahul-pal-b28b9727b/',
   github: 'https://github.com/rahulcse129',
   education: {
     institution: 'Pandit Deendayal Energy University, Gandhinagar',

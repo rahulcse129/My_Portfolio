@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import type { CareerTrack, ProjectItem } from '../types/portfolio';
+import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 
 interface HeroProps {
   activeTrack: CareerTrack;
@@ -213,6 +214,26 @@ export function Hero({
               <span>{copied ? 'Copied Email!' : 'Contact'}</span>
               <Copy className="h-3 w-3 opacity-60" />
             </button>
+
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="brutal-btn inline-flex items-center gap-2 rounded-lg bg-[#BAE6FD] px-3.5 py-2.5 text-sm font-bold text-[#18181B]"
+            >
+              <LinkedInIcon className="h-4 w-4" />
+              LinkedIn
+            </a>
+
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="brutal-btn inline-flex items-center gap-2 rounded-lg bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-bold"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              GitHub
+            </a>
           </div>
 
           {/* Striped Yellow Workbench Card (Inspired by DROP ANYTHING) */}
