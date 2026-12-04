@@ -43,7 +43,7 @@ export interface ProjectItem {
   }[];
   metrics: { label: string; value: string }[];
   githubUrl?: string;
-  demoType?: 'margin' | 'opspilot' | 'exportsaathi' | 'apex';
+  demoType?: 'margin' | 'opspilot' | 'exportsaathi' | 'apex' | 'scoopify';
   isCustom?: boolean;
 }
 

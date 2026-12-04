@@ -75,7 +75,7 @@ export function Navbar({
             <option value="all">All Tracks</option>
             <option value="ai">AI & LLM</option>
             <option value="backend">Backend & Cloud</option>
-            <option value="product">Product & Founder</option>
+            <option value="product">Product &amp; Strategy</option>
           </select>
 
           <div className="hidden items-center gap-1.5 rounded-lg border-2 border-[#18181B] bg-[#74E39A] px-2.5 py-1 font-mono text-xs font-bold text-[#18181B] shadow-[2px_2px_0_var(--shadow-ink)] sm:inline-flex">

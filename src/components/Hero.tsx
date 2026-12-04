@@ -127,12 +127,14 @@ export function Hero({
       },
     },
     {
-      title: 'Dinevibe',
-      desc: 'Founder · 15 features · -20% rework',
+      title: 'Scoopify',
+      desc: 'PDF maker, size reducer, word & music editor',
       icon: Briefcase,
       iconBg: 'bg-[#FBCFE8]',
-      onClick: () =>
-        document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }),
+      onClick: () => {
+        const p = findProject('scoopify-toolkit');
+        if (p) onInspectProject(p);
+      },
     },
     {
       title: 'Enduraverse 2.0',

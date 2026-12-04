@@ -24,6 +24,7 @@ const CARD_BADGE_COLORS = [
   'bg-[#DDD6FE]',
   'bg-[#BBF7D0]',
   'bg-[#FEF08A]',
+  'bg-[#FBCFE8]',
 ];
 
 export function ProjectsSection({

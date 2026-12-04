@@ -75,7 +75,7 @@ export function Sidebar({
     { id: 'all', label: 'All Tracks', count: counts.allTracks, icon: Layers, badgeBg: 'bg-[#BAE6FD]' },
     { id: 'ai', label: 'AI & LLM', count: counts.ai, icon: Bot, badgeBg: 'bg-[#DDD6FE]' },
     { id: 'backend', label: 'Backend & Cloud', count: counts.backend, icon: Server, badgeBg: 'bg-[#BBF7D0]' },
-    { id: 'product', label: 'Product & Founder', count: counts.product, icon: Rocket, badgeBg: 'bg-[#FEF08A]' },
+    { id: 'product', label: 'Product & Strategy', count: counts.product, icon: Rocket, badgeBg: 'bg-[#FEF08A]' },
   ];
 
   const scrollTo = (id: string) => {

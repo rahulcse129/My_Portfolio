@@ -32,7 +32,7 @@ export const PROFILE: ProfileInfo = {
       metrics: [
         { label: 'Hackathons Won', value: '2×', hint: 'Enduraverse 2.0 & Build for Good 2026' },
         { label: 'Incident RCA Accuracy', value: '92%', hint: 'OpsPilot across 135 simulated AWS incidents' },
-        { label: 'Features Shipped', value: '27+', hint: 'Across Solvay5 (12) & Dinevibe (15)' },
+        { label: 'PRDs Delivered', value: '12/13', hint: 'Shipped end-to-end at Solvay5' },
         { label: 'Codeforces Rating', value: '1507', hint: 'Specialist · LeetCode 1570' },
       ],
     },
@@ -65,17 +65,17 @@ export const PROFILE: ProfileInfo = {
       ],
     },
     product: {
-      label: 'Product & Founder',
+      label: 'Product & Strategy',
       badge: '0-to-1 Execution · PRDs · Strategy',
       headline:
         'Owning product discovery, PRDs, and cross-functional engineering delivery end to end.',
       summary:
-        'Founder & Product Manager at Dinevibe and Product Manager Intern at Solvay5 (LA remote). Experienced in writing crisp PRDs, cutting v1 scope to accelerate launch, designing ranking & billing systems, and leading engineering teams.',
+        'Product Manager Intern at Solvay5 (LA remote) and two-time hackathon team lead. Experienced in writing crisp PRDs, cutting v1 scope to accelerate launch, designing ranking & billing systems, and shipping 0-to-1 browser tools like Scoopify.',
       metrics: [
         { label: 'Solvay5 Delivery', value: '12/13', hint: 'Features shipped across 13 PRDs' },
         { label: 'Investor Targeting', value: '100+', hint: 'Relevant results vs. 10-15 from generic LLM' },
-        { label: 'Dinevibe Velocity', value: '15', hint: 'Features shipped coordinating 3 devs & 1 QA' },
-        { label: 'Rework Reduction', value: '-20%', hint: 'Via structured Sprint Retrospectives' },
+        { label: 'Engineers Aligned', value: '6', hint: 'Shipped Billing tiers on schedule' },
+        { label: 'Hackathons Won', value: '2×', hint: 'Led 5-person team under 36h deadline' },
       ],
     },
   },
@@ -274,6 +274,51 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/rahulcse129',
     demoType: 'apex',
   },
+  {
+    id: 'scoopify-toolkit',
+    title: 'Scoopify',
+    subtitle: 'All-in-One Browser Internet Toolkit (PDF, Size Reducer, Word & Music Editor)',
+    year: '2026',
+    tracks: ['product', 'backend'],
+    tech: ['TypeScript', 'React', 'Web Workers', 'WebAssembly', 'Web Audio API', 'Canvas API', 'PDF'],
+    summary:
+      'Multi-purpose browser-based internet toolkit combining a PDF maker, image & file size reducer, rich word editor, music/audio editor, and everyday developer utilities—running locally with zero file uploads.',
+    impactMetric: '100% browser-side · PDF, Size Reducer, Word & Music tools',
+    highlights: [
+      'Built a unified browser toolkit bundling a PDF maker & merger, image/file size reducer, distraction-free word editor, and Web Audio music editor under one keyboard-driven workspace.',
+      'Offloaded compression, PDF assembly, and audio waveform slicing to Web Workers, Canvas API, and Web Audio API so large files process smoothly without server round-trips.',
+      'Designed an instant drag-and-drop router that detects dropped file types and opens the matching utility in one click.',
+    ],
+    architectureSteps: [
+      {
+        step: '01',
+        component: 'Universal Drop & Router',
+        detail: 'Detects PDF, image, text, or audio MIME types and launches the matching studio.',
+      },
+      {
+        step: '02',
+        component: 'PDF & Size Reducer Worker',
+        detail: 'Re-encodes images, strips metadata, and merges PDFs inside isolated Web Workers.',
+      },
+      {
+        step: '03',
+        component: 'Word & Music Studios',
+        detail: 'Provides rich document formatting plus waveform trim, fade, and tempo tools.',
+      },
+      {
+        step: '04',
+        component: 'Zero-Upload Local Export',
+        detail: 'Generates downloadable artifacts directly in browser memory for privacy & speed.',
+      },
+    ],
+    metrics: [
+      { label: 'Core Modules', value: 'PDF · Size · Word · Music' },
+      { label: 'Execution Model', value: '100% Client-Side' },
+      { label: 'Server Upload', value: '0 Bytes' },
+    ],
+    githubUrl: 'https://github.com/rahulcse129',
+    demoType: 'scoopify',
+  },
 ];
 
 export const INITIAL_EXPERIENCES: ExperienceItem[] = [
@@ -312,24 +357,6 @@ export const INITIAL_EXPERIENCES: ExperienceItem[] = [
       'Migrated application servers between AWS accounts using Docker and rsync, validating services, configurations, and connectivity post-migration.',
     ],
     tags: ['GitHub Actions', 'Jenkins', 'Docker', 'AWS', 'Trivy', 'SonarQube', 'Spring Boot'],
-  },
-  {
-    id: 'dinevibe',
-    company: 'Dinevibe',
-    role: 'Founder & Product Manager',
-    location: 'Gandhinagar, India',
-    type: 'Startup Venture',
-    period: 'Jan 2026 – Present',
-    current: true,
-    tracks: ['product'],
-    summary:
-      'Led 0-to-1 product execution, engineering/QA sprint cadence, and early vendor & user discovery.',
-    highlights: [
-      'Delivered 15 features by February 15 by prioritizing the backlog, writing crisp task specs and acceptance criteria, and coordinating a team of 3 engineers and 1 tester.',
-      'Reduced bugs and rework by 20% by instituting structured Sprint Retrospectives and tight cadence between engineering and QA.',
-      'Onboarded early users and vendors through direct outreach, iterating product capabilities directly from user feedback.',
-    ],
-    tags: ['0-to-1 Product', 'Backlog Prioritization', 'Team of 4', 'User Discovery'],
   },
   {
     id: 'amazon-ml',

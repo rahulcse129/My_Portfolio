@@ -8,9 +8,11 @@ import {
   DollarSign,
   ExternalLink,
   FileText,
+  Music,
   Play,
   RotateCcw,
   ShieldCheck,
+  Sliders,
   X,
 } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio';
@@ -330,6 +332,99 @@ function ApexInteractiveDemo() {
   );
 }
 
+function ScoopifyInteractiveDemo() {
+  const [tool, setTool] = useState<'pdf' | 'reducer' | 'word' | 'music'>('pdf');
+
+  const tools = {
+    pdf: {
+      name: 'PDF Maker & Merger',
+      badge: 'Client-Side PDF Engine',
+      input: '3 images + resume-draft.md (4.2 MB)',
+      output: 'compiled-packet.pdf · 6 pages · ready in 180ms',
+      controls: 'Reorder pages · Auto-fit A4 · Strip metadata',
+    },
+    reducer: {
+      name: 'Smart Size Reducer',
+      badge: 'Web Worker Compression',
+      input: 'product-hero-4k.png (8.4 MB)',
+      output: 'product-hero-4k.webp · 640 KB (-92.4% size)',
+      controls: 'Target quality 82% · Preserve aspect ratio · Batch zip',
+    },
+    word: {
+      name: 'Word & Rich Text Editor',
+      badge: 'Live Word Count + Export',
+      input: '1,240 words · 7 min read · Markdown + Rich formatting',
+      output: 'Exportable as .DOCX, .PDF, or .MD cleanly',
+      controls: 'Focus mode · Version snapshot · Zero cloud lock-in',
+    },
+    music: {
+      name: 'Music & Audio Editor',
+      badge: 'Web Audio API Studio',
+      input: 'podcast-intro.wav (48kHz stereo · 02:14)',
+      output: 'Normalized -14 LUFS · Trimmed 00:08–01:42 · MP3/WAV',
+      controls: 'Fade in/out · BPM pitch shift · Waveform slice',
+    },
+  };
+
+  const active = tools[tool];
+
+  return (
+    <div className="rounded-xl border-2 border-[#18181B] bg-[#FCE7F3] p-4 text-[#18181B] shadow-[3px_3px_0_var(--shadow-ink)]">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs font-extrabold uppercase">
+          <Sliders className="h-4 w-4" />
+          <span>Scoopify Multi-Tool Preview</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {(['pdf', 'reducer', 'word', 'music'] as const).map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setTool(key)}
+              className={`cursor-pointer rounded-md border-[1.5px] border-[#18181B] px-2.5 py-1 font-mono text-[11px] font-bold capitalize ${
+                tool === key ? 'bg-[#18181B] text-white' : 'bg-white text-[#18181B]'
+              }`}
+            >
+              {key === 'pdf'
+                ? 'PDF Maker'
+                : key === 'reducer'
+                  ? 'Size Reducer'
+                  : key === 'word'
+                    ? 'Word Editor'
+                    : 'Music Editor'}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+          <div className="flex items-center gap-2 font-bold">
+            {tool === 'music' ? <Music className="h-4 w-4" /> : <FileText className="h-4 w-4" />}
+            <span>{active.name}</span>
+          </div>
+          <span className="rounded border border-[#18181B] bg-[#F6D860] px-2 py-0.5 font-mono text-[10px] font-bold">
+            {active.badge}
+          </span>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+            <div className="font-mono text-[10px] font-bold uppercase text-[#52525B]">Input</div>
+            <div className="mt-0.5 font-semibold">{active.input}</div>
+          </div>
+          <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+            <div className="font-mono text-[10px] font-bold uppercase text-[#52525B]">Local Output</div>
+            <div className="mt-0.5 font-semibold text-emerald-700">{active.output}</div>
+          </div>
+        </div>
+        <div className="rounded-lg border-2 border-[#18181B] bg-white px-3 py-2 font-mono text-[11px] font-semibold">
+          Controls: {active.controls}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   if (!project) return null;
 
@@ -390,6 +485,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.demoType === 'opspilot' && <OpsPilotInteractiveDemo />}
             {project.demoType === 'exportsaathi' && <ExportSaathiInteractiveDemo />}
             {project.demoType === 'apex' && <ApexInteractiveDemo />}
+            {project.demoType === 'scoopify' && <ScoopifyInteractiveDemo />}
           </div>
         )}
 

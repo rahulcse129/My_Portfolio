@@ -74,7 +74,7 @@ export function CommandPalette({
       {
         id: 'lens-product',
         group: 'Career Lens',
-        label: 'Switch Lens: Product & Founder',
+        label: 'Switch Lens: Product & Strategy',
         run: () => onSelectTrack('product'),
       },
       {

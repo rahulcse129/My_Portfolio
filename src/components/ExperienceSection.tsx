@@ -26,7 +26,6 @@ export function ExperienceSection({
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     solvay5: true,
     fusionpact: true,
-    dinevibe: true,
     'amazon-ml': true,
   });
 
