@@ -2,10 +2,8 @@ import { useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   FolderGit2,
-  Plus,
   Search,
   Sparkles,
-  Trash2,
 } from 'lucide-react';
 import type { CareerTrack, ProjectItem } from '../types/portfolio';
 
@@ -15,8 +13,6 @@ interface ProjectsSectionProps {
   selectedSkill: string | null;
   onClearSkill: () => void;
   onInspectProject: (project: ProjectItem) => void;
-  onOpenAddProject: () => void;
-  onDeleteCustomProject: (id: string) => void;
 }
 
 const CARD_BADGE_COLORS = [
@@ -33,8 +29,6 @@ export function ProjectsSection({
   selectedSkill,
   onClearSkill,
   onInspectProject,
-  onOpenAddProject,
-  onDeleteCustomProject,
 }: ProjectsSectionProps) {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -82,26 +76,15 @@ export function ProjectsSection({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-secondary)]" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter tech or project..."
-                className="brutal-card-sm w-52 rounded-lg py-1.5 pl-8 pr-3 text-xs font-medium outline-none"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={onOpenAddProject}
-              className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#F6D860] px-3 py-1.5 text-xs font-bold text-[#18181B]"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Add Project
-            </button>
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-secondary)]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter tech or project..."
+              className="brutal-card-sm w-56 rounded-lg py-1.5 pl-8 pr-3 text-xs font-medium outline-none"
+            />
           </div>
         </div>
 
@@ -155,11 +138,6 @@ export function ProjectsSection({
                                 LIVE DEMO
                               </span>
                             )}
-                            {project.isCustom && (
-                              <span className="rounded-md border-[1.5px] border-[#18181B] bg-[#DDD6FE] px-2 py-0.5 font-mono text-[10px] font-bold text-[#18181B]">
-                                CUSTOM
-                              </span>
-                            )}
                           </div>
                           <h3 className="mt-1 font-display text-xl font-black tracking-tight">
                             {project.title}
@@ -170,24 +148,9 @@ export function ProjectsSection({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5">
-                        {project.isCustom && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onDeleteCustomProject(project.id);
-                            }}
-                            title="Remove custom project"
-                            className="brutal-btn cursor-pointer rounded-lg bg-[#FECACA] p-1.5 text-[#18181B]"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] transition-colors group-hover:bg-[#F6D860] group-hover:text-[#18181B]">
-                          <ArrowUpRight className="h-4 w-4" />
-                        </span>
-                      </div>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] transition-colors group-hover:bg-[#F6D860] group-hover:text-[#18181B]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
                     </div>
 
                     <div className="mt-3.5 inline-flex rounded-md border-[1.5px] border-[#18181B] bg-[#FEF08A] px-2.5 py-1 font-mono text-[11px] font-bold text-[#18181B]">

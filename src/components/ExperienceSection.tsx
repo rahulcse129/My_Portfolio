@@ -5,36 +5,29 @@ import {
   ChevronDown,
   ChevronUp,
   MapPin,
-  Plus,
-  Trash2,
 } from 'lucide-react';
 import type { CareerTrack, ExperienceItem } from '../types/portfolio';
 
 interface ExperienceSectionProps {
   experiences: ExperienceItem[];
   activeTrack: CareerTrack;
-  onOpenAddExperience: () => void;
-  onDeleteCustomExperience: (id: string) => void;
 }
 
 export function ExperienceSection({
   experiences,
   activeTrack,
-  onOpenAddExperience,
-  onDeleteCustomExperience,
 }: ExperienceSectionProps) {
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
-    solvay5: true,
-    fusionpact: true,
-    'amazon-ml': true,
-  });
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const filtered = experiences.filter(
     (exp) => activeTrack === 'all' || exp.tracks.includes(activeTrack),
   );
 
   const toggleExpand = (id: string) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    setExpandedIds((prev) => ({
+      ...prev,
+      [id]: !(prev[id] ?? true),
+    }));
   };
 
   return (
@@ -43,28 +36,17 @@ export function ExperienceSection({
       className="border-b-2 border-[var(--border-ink)] px-4 py-12 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#18181B] bg-[#BBF7D0] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#18181B] shadow-[2px_2px_0_var(--shadow-ink)]">
-              <Briefcase className="h-3.5 w-3.5" />
-              <span>Roles &amp; Leadership</span>
-            </div>
-            <h2 className="mt-2.5 font-display text-2xl font-black uppercase tracking-tight sm:text-3xl">
-              Experience Timeline
-            </h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Product execution, DevOps automation, startup founding, and machine learning training.
-            </p>
+        <div className="mb-7">
+          <div className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#18181B] bg-[#BBF7D0] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#18181B] shadow-[2px_2px_0_var(--shadow-ink)]">
+            <Briefcase className="h-3.5 w-3.5" />
+            <span>Roles &amp; Leadership</span>
           </div>
-
-          <button
-            type="button"
-            onClick={onOpenAddExperience}
-            className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#F6D860] px-3 py-1.5 text-xs font-bold text-[#18181B]"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add Experience
-          </button>
+          <h2 className="mt-2.5 font-display text-2xl font-black uppercase tracking-tight sm:text-3xl">
+            Experience Timeline
+          </h2>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            Product execution, DevOps automation, and machine learning training.
+          </p>
         </div>
 
         <div className="relative space-y-5 before:absolute before:left-[15px] before:top-4 before:bottom-4 before:w-[2px] before:bg-[var(--border-ink)] sm:before:left-[19px]">
@@ -94,11 +76,6 @@ export function ExperienceSection({
                             CURRENT
                           </span>
                         )}
-                        {exp.isCustom && (
-                          <span className="rounded-md border-[1.5px] border-[#18181B] bg-[#DDD6FE] px-2 py-0.5 font-mono text-[10px] font-bold text-[#18181B]">
-                            CUSTOM
-                          </span>
-                        )}
                       </div>
 
                       <div className="mt-1 text-sm font-bold text-[var(--text-primary)]">
@@ -114,17 +91,6 @@ export function ExperienceSection({
                           {exp.location}
                         </div>
                       </div>
-
-                      {exp.isCustom && (
-                        <button
-                          type="button"
-                          onClick={() => onDeleteCustomExperience(exp.id)}
-                          title="Remove custom experience"
-                          className="brutal-btn cursor-pointer rounded-lg bg-[#FECACA] p-1.5 text-[#18181B]"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      )}
 
                       <button
                         type="button"

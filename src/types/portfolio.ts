@@ -89,3 +89,12 @@ export interface SkillGroup {
   tracks: Exclude<CareerTrack, 'all'>[];
   skills: string[];
 }
+
+export interface PortfolioBundle {
+  profile: ProfileInfo;
+  projects: ProjectItem[];
+  experiences: ExperienceItem[];
+  achievements: AchievementItem[];
+  certifications: CertificationItem[];
+  skillGroups: SkillGroup[];
+}

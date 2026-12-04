@@ -8,10 +8,11 @@ import {
   Cpu,
   DollarSign,
   FileText,
+  FolderGit2,
   Mail,
-  Plus,
   Rocket,
   Server,
+  Sparkles,
   Trophy,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
@@ -23,7 +24,6 @@ interface HeroProps {
   onSelectTrack: (track: CareerTrack) => void;
   projects: ProjectItem[];
   onInspectProject: (project: ProjectItem) => void;
-  onOpenAddModal: (tab?: 'project' | 'experience' | 'achievement') => void;
 }
 
 const HEADLINE_BY_TRACK: Record<
@@ -61,7 +61,6 @@ export function Hero({
   onSelectTrack,
   projects,
   onInspectProject,
-  onOpenAddModal,
 }: HeroProps) {
   const [copied, setCopied] = useState(false);
   const lens = PROFILE.lenses[activeTrack];
@@ -160,9 +159,7 @@ export function Hero({
       className="border-b-2 border-[var(--border-ink)] px-4 py-8 sm:px-6 lg:px-8 lg:py-10"
     >
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left Main Column */}
         <div className="lg:col-span-6">
-          {/* Status + Badge Row */}
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
               <span className="h-2.5 w-2.5 rounded-full border border-[#18181B] bg-[#74E39A]" />
@@ -175,7 +172,6 @@ export function Hero({
             </span>
           </div>
 
-          {/* Heavy Neo-Brutalist Display Headline */}
           <h1 className="mt-5 font-display text-4xl font-black uppercase leading-[0.98] tracking-tight sm:text-5xl">
             <span className="block">{headline.line1}</span>
             <span className="block">{headline.line2}</span>
@@ -187,21 +183,18 @@ export function Hero({
             </span>
           </h1>
 
-          {/* Summary */}
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {lens.summary}
           </p>
 
-          {/* CTA Buttons */}
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onOpenAddModal('project')}
-              className="brutal-btn inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#F6D860] px-4 py-2.5 text-sm font-bold text-[#18181B]"
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <a
+              href="#projects"
+              className="brutal-btn inline-flex items-center gap-2 rounded-lg bg-[#F6D860] px-4 py-2.5 text-sm font-bold text-[#18181B]"
             >
-              <Plus className="h-4 w-4" />
-              Add Project / Role
-            </button>
+              <FolderGit2 className="h-4 w-4" />
+              Explore Projects
+            </a>
 
             <button
               type="button"
@@ -238,23 +231,22 @@ export function Hero({
             </a>
           </div>
 
-          {/* Striped Yellow Workbench Card (Inspired by DROP ANYTHING) */}
           <div className="striped-yellow mt-6 rounded-2xl border-2 border-[#18181B] p-5 text-[#18181B] shadow-[4px_4px_0_var(--shadow-ink)]">
             <div className="flex items-start justify-between gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#18181B] bg-white shadow-[2px_2px_0_#18181B]">
-                <Plus className="h-6 w-6 stroke-[2.5]" />
+                <Sparkles className="h-6 w-6 stroke-[2.2]" />
               </div>
 
               <span className="rounded-md border-2 border-[#18181B] bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0_#18181B]">
-                Interactive Workbench
+                Live Simulators
               </span>
             </div>
 
             <h2 className="mt-4 font-display text-2xl font-black uppercase tracking-tight">
-              Launch Simulators or Add Work
+              Launch Interactive Demos
             </h2>
             <p className="mt-1 text-xs font-medium text-[#27272A] sm:text-sm">
-              Test live architecture demos for Margin &amp; OpsPilot, switch career lenses, or add your own entries.
+              Step through Margin’s $1.47 reconciliation, OpsPilot’s AWS incident RCA, or Scoopify’s browser tools.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -282,6 +274,17 @@ export function Hero({
 
               <button
                 type="button"
+                onClick={() => {
+                  const p = findProject('scoopify-toolkit');
+                  if (p) onInspectProject(p);
+                }}
+                className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-bold text-[#18181B]"
+              >
+                Scoopify Tools
+              </button>
+
+              <button
+                type="button"
                 onClick={() => onSelectTrack(activeTrack === 'all' ? 'ai' : 'all')}
                 className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-2 font-mono text-xs font-bold text-[#18181B]"
               >
@@ -291,9 +294,7 @@ export function Hero({
           </div>
         </div>
 
-        {/* Right Column: Featured Banner + 2x4 Highlight Grid (Inspired by Sponsor Grid) */}
         <div className="lg:col-span-6">
-          {/* Top Full-Width Credential Banner */}
           <a
             href="#achievements"
             className="brutal-interactive flex items-center gap-3 rounded-xl px-4 py-3"
@@ -313,7 +314,6 @@ export function Hero({
             <ArrowRight className="h-4 w-4 shrink-0" />
           </a>
 
-          {/* Grid Header */}
           <div className="mt-5 mb-2.5 flex items-center justify-between">
             <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-secondary)]">
               Featured Projects, Roles &amp; Wins
@@ -323,7 +323,6 @@ export function Hero({
             </span>
           </div>
 
-          {/* 2x4 Crisp White Neo-Brutalist Cards */}
           <div className="grid gap-3 sm:grid-cols-2">
             {highlightCards.map((card) => {
               const Icon = card.icon;
@@ -355,7 +354,6 @@ export function Hero({
             })}
           </div>
 
-          {/* 4-Metric Strip Below Grid */}
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {lens.metrics.map((m) => (
               <div key={m.label} className="brutal-card-sm rounded-xl p-3">

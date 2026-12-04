@@ -4,13 +4,11 @@ import {
   Briefcase,
   ChevronRight,
   Cpu,
-  Download,
   FolderGit2,
   Home,
   Layers,
   Mail,
   PanelLeftClose,
-  Plus,
   Rocket,
   Search,
   Server,
@@ -26,8 +24,6 @@ interface SidebarProps {
   activeTrack: CareerTrack;
   onSelectTrack: (track: CareerTrack) => void;
   onOpenCommandPalette: () => void;
-  onOpenAddModal: (tab?: 'project' | 'experience' | 'achievement') => void;
-  onExportJson: () => void;
   counts: {
     projects: number;
     experiences: number;
@@ -36,7 +32,6 @@ interface SidebarProps {
     ai: number;
     backend: number;
     product: number;
-    custom: number;
   };
   mobileOpen: boolean;
   onCloseMobile: () => void;
@@ -49,8 +44,6 @@ export function Sidebar({
   activeTrack,
   onSelectTrack,
   onOpenCommandPalette,
-  onOpenAddModal,
-  onExportJson,
   counts,
   mobileOpen,
   onCloseMobile,
@@ -183,7 +176,7 @@ export function Sidebar({
           })}
         </nav>
 
-        {/* Career Lenses (Like Tools Categories in Reference) */}
+        {/* Career Lenses */}
         <div className="mt-4 border-t border-[var(--border-subtle)] px-3 pt-3">
           {!collapsed && (
             <div className="mb-2 px-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--text-secondary)]">
@@ -230,46 +223,20 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Bottom Sticky Utilities */}
-      <div className="border-t-2 border-[var(--border-ink)] p-3 space-y-1.5">
-        <button
-          type="button"
-          onClick={() => {
-            onCloseMobile();
-            onOpenAddModal('project');
-          }}
-          title="Add Project, Experience or Achievement"
-          className="brutal-btn flex w-full cursor-pointer items-center justify-between rounded-lg bg-[#F6D860] px-3 py-2 text-xs font-bold text-[#18181B]"
+      {/* Bottom Sticky Contact & Links */}
+      <div className="space-y-2 border-t-2 border-[var(--border-ink)] p-3">
+        <a
+          href={`mailto:${PROFILE.email}`}
+          title="Email Rahul Pal"
+          className="brutal-btn flex w-full items-center justify-center gap-2 rounded-lg bg-[#F6D860] px-3 py-2 text-xs font-bold text-[#18181B]"
         >
-          <span className="flex items-center gap-2">
-            <Plus className="h-4 w-4 shrink-0" />
-            {!collapsed && <span>Add Entry</span>}
-          </span>
-          {!collapsed && counts.custom > 0 && (
-            <span className="rounded border border-[#18181B] bg-white px-1.5 py-0.2 font-mono text-[10px]">
-              {counts.custom}
-            </span>
-          )}
-        </button>
+          <Mail className="h-4 w-4 shrink-0" />
+          {!collapsed && <span>Contact Me</span>}
+        </a>
 
         {!collapsed && (
-          <div className="space-y-0.5 pt-1 text-xs font-medium text-[var(--text-primary)]">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-[var(--bg-surface)]"
-            >
-              <Mail className="h-3.5 w-3.5" />
-              <span>Contact</span>
-            </a>
-            <button
-              type="button"
-              onClick={onExportJson}
-              className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left hover:bg-[var(--bg-surface)]"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>Export JSON</span>
-            </button>
-            <div className="flex items-center gap-1.5 px-2 pt-1.5">
+          <div className="space-y-1.5 pt-1 text-xs font-medium text-[var(--text-primary)]">
+            <div className="flex items-center gap-1.5">
               <a
                 href={PROFILE.github}
                 target="_blank"
@@ -289,7 +256,7 @@ export function Sidebar({
                 LinkedIn
               </a>
             </div>
-            <div className="flex items-center gap-1.5 px-2 pt-2 font-mono text-[10px] text-[var(--text-secondary)]">
+            <div className="flex items-center gap-1.5 px-1 pt-1 font-mono text-[10px] text-[var(--text-secondary)]">
               <Award className="h-3 w-3 shrink-0" />
               <span>CF 1507 · LC 1570</span>
             </div>
@@ -301,7 +268,6 @@ export function Sidebar({
 
   return (
     <>
-      {/* Desktop Fixed Rail */}
       <aside
         className={`hidden shrink-0 border-r-2 border-[var(--border-ink)] lg:block ${
           collapsed ? 'w-[68px]' : 'w-[244px]'
@@ -310,7 +276,6 @@ export function Sidebar({
         {sidebarContent}
       </aside>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-50 flex bg-black/60 lg:hidden"

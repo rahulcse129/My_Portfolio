@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Plus, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import type { CareerTrack, ProjectItem } from '../types/portfolio';
 
 interface CommandPaletteProps {
@@ -8,7 +8,6 @@ interface CommandPaletteProps {
   projects: ProjectItem[];
   onSelectTrack: (track: CareerTrack) => void;
   onInspectProject: (project: ProjectItem) => void;
-  onOpenAddModal: (tab: 'project' | 'experience' | 'achievement') => void;
 }
 
 export function CommandPalette({
@@ -17,7 +16,6 @@ export function CommandPalette({
   projects,
   onSelectTrack,
   onInspectProject,
-  onOpenAddModal,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
 
@@ -77,24 +75,6 @@ export function CommandPalette({
         label: 'Switch Lens: Product & Strategy',
         run: () => onSelectTrack('product'),
       },
-      {
-        id: 'add-proj',
-        group: 'Studio',
-        label: 'Add New Project',
-        run: () => onOpenAddModal('project'),
-      },
-      {
-        id: 'add-exp',
-        group: 'Studio',
-        label: 'Add New Experience',
-        run: () => onOpenAddModal('experience'),
-      },
-      {
-        id: 'add-ach',
-        group: 'Studio',
-        label: 'Add New Achievement',
-        run: () => onOpenAddModal('achievement'),
-      },
       ...projects.map((p) => ({
         id: `proj-${p.id}`,
         group: 'Inspect',
@@ -110,7 +90,7 @@ export function CommandPalette({
         item.label.toLowerCase().includes(q) ||
         item.group.toLowerCase().includes(q),
     );
-  }, [query, projects, onSelectTrack, onInspectProject, onOpenAddModal]);
+  }, [query, projects, onSelectTrack, onInspectProject]);
 
   if (!isOpen) return null;
 
@@ -129,7 +109,7 @@ export function CommandPalette({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects, switch career lens, or add entry..."
+            placeholder="Search projects, sections, or switch career lens..."
             className="w-full bg-transparent text-sm font-medium outline-none"
           />
           <button
@@ -163,11 +143,7 @@ export function CommandPalette({
                   </span>
                   <span>{action.label}</span>
                 </div>
-                {action.group === 'Studio' ? (
-                  <Plus className="h-3.5 w-3.5" />
-                ) : (
-                  <ArrowRight className="h-3.5 w-3.5" />
-                )}
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             ))
           )}

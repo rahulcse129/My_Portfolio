@@ -4,8 +4,6 @@ import {
   BadgeCheck,
   Code2,
   GraduationCap,
-  Plus,
-  Trash2,
   Trophy,
 } from 'lucide-react';
 import { CERTIFICATIONS, PROFILE } from '../data/portfolio';
@@ -13,15 +11,9 @@ import type { AchievementItem } from '../types/portfolio';
 
 interface AchievementsSectionProps {
   achievements: AchievementItem[];
-  onOpenAddAchievement: () => void;
-  onDeleteCustomAchievement: (id: string) => void;
 }
 
-export function AchievementsSection({
-  achievements,
-  onOpenAddAchievement,
-  onDeleteCustomAchievement,
-}: AchievementsSectionProps) {
+export function AchievementsSection({ achievements }: AchievementsSectionProps) {
   const [categoryFilter, setCategoryFilter] = useState<'all' | AchievementItem['category']>('all');
 
   const filtered = achievements.filter(
@@ -56,36 +48,24 @@ export function AchievementsSection({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="brutal-card-sm flex items-center rounded-lg p-0.5">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setCategoryFilter(cat.id)}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-bold transition-colors ${
-                    categoryFilter === cat.id
-                      ? 'bg-[#18181B] text-white dark:bg-[#F5F3ED] dark:text-[#18181B]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={onOpenAddAchievement}
-              className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#F6D860] px-3 py-1.5 text-xs font-bold text-[#18181B]"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Add Achievement
-            </button>
+          <div className="brutal-card-sm flex items-center rounded-lg p-0.5">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCategoryFilter(cat.id)}
+                className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-bold transition-colors ${
+                  categoryFilter === cat.id
+                    ? 'bg-[#18181B] text-white dark:bg-[#F5F3ED] dark:text-[#18181B]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Achievements Cards */}
         <div className="grid gap-4 md:grid-cols-2">
           {filtered.map((item) => (
             <div
@@ -93,41 +73,23 @@ export function AchievementsSection({
               className="brutal-card flex flex-col justify-between rounded-2xl p-5"
             >
               <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#18181B] bg-[#FEF08A] text-[#18181B]">
-                      {item.category === 'competitive' ? (
-                        <Code2 className="h-4 w-4" />
-                      ) : item.category === 'fellowship' ? (
-                        <Award className="h-4 w-4" />
-                      ) : (
-                        <Trophy className="h-4 w-4" />
-                      )}
-                    </span>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-bold">{item.year}</span>
-                        <span className="text-xs text-[var(--text-secondary)]">· {item.issuer}</span>
-                        {item.isCustom && (
-                          <span className="rounded border border-[#18181B] bg-[#DDD6FE] px-1.5 py-0.2 font-mono text-[10px] font-bold text-[#18181B]">
-                            CUSTOM
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="mt-0.5 font-display text-base font-black">{item.title}</h3>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#18181B] bg-[#FEF08A] text-[#18181B]">
+                    {item.category === 'competitive' ? (
+                      <Code2 className="h-4 w-4" />
+                    ) : item.category === 'fellowship' ? (
+                      <Award className="h-4 w-4" />
+                    ) : (
+                      <Trophy className="h-4 w-4" />
+                    )}
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs font-bold">{item.year}</span>
+                      <span className="text-xs text-[var(--text-secondary)]">· {item.issuer}</span>
                     </div>
+                    <h3 className="mt-0.5 font-display text-base font-black">{item.title}</h3>
                   </div>
-
-                  {item.isCustom && (
-                    <button
-                      type="button"
-                      onClick={() => onDeleteCustomAchievement(item.id)}
-                      title="Remove custom achievement"
-                      className="brutal-btn cursor-pointer rounded-lg bg-[#FECACA] p-1.5 text-[#18181B]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  )}
                 </div>
 
                 <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -149,7 +111,6 @@ export function AchievementsSection({
           ))}
         </div>
 
-        {/* Education + Competitive Coding + Certifications */}
         <div className="mt-6 grid gap-4 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <div className="brutal-card rounded-2xl p-5">

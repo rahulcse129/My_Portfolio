@@ -1,48 +1,36 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import { AchievementsSection } from './components/AchievementsSection';
-import { AddEntryModal } from './components/AddEntryModal';
 import { GitHubIcon, LinkedInIcon } from './components/BrandIcons';
 import { CommandPalette } from './components/CommandPalette';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
+import { OwnerStudioModal } from './components/OwnerStudioModal';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { Sidebar } from './components/Sidebar';
 import { SkillsSection } from './components/SkillsSection';
-import {
-  INITIAL_ACHIEVEMENTS,
-  INITIAL_EXPERIENCES,
-  INITIAL_PROJECTS,
-  PROFILE,
-} from './data/portfolio';
+import { PORTFOLIO_DATA } from './data/portfolio';
 import type {
-  AchievementItem,
   CareerTrack,
-  ExperienceItem,
+  PortfolioBundle,
   ProjectItem,
 } from './types/portfolio';
 
-const STORAGE_KEYS = {
-  projects: 'rahul_portfolio_custom_projects_v1',
-  experiences: 'rahul_portfolio_custom_experiences_v1',
-  achievements: 'rahul_portfolio_custom_achievements_v1',
-  theme: 'rahul_portfolio_theme_v2',
-};
+const THEME_STORAGE_KEY = 'rahul_portfolio_theme_v2';
 
-function readStoredList<T>(key: string): T[] {
+function hasOwnerQueryFlag(): boolean {
   try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    const params = new URLSearchParams(window.location.search);
+    return params.get('owner') === '1' || window.location.hash === '#owner';
   } catch {
-    return [];
+    return false;
   }
 }
 
 export function App() {
+  const [portfolio, setPortfolio] = useState<PortfolioBundle>(PORTFOLIO_DATA);
   const [activeTrack, setActiveTrack] = useState<CareerTrack>('all');
   const [activeSection, setActiveSection] = useState<string>('top');
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
@@ -50,29 +38,17 @@ export function App() {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [addModalState, setAddModalState] = useState<{
-    open: boolean;
-    tab: 'project' | 'experience' | 'achievement';
-  }>({ open: false, tab: 'project' });
+  const [isOwnerMode] = useState<boolean>(() => hasOwnerQueryFlag());
+  const [ownerStudioOpen, setOwnerStudioOpen] = useState<boolean>(() => hasOwnerQueryFlag());
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
       return saved ? saved === 'dark' : false;
     } catch {
       return false;
     }
   });
-
-  const [customProjects, setCustomProjects] = useState<ProjectItem[]>(() =>
-    readStoredList<ProjectItem>(STORAGE_KEYS.projects),
-  );
-  const [customExperiences, setCustomExperiences] = useState<ExperienceItem[]>(() =>
-    readStoredList<ExperienceItem>(STORAGE_KEYS.experiences),
-  );
-  const [customAchievements, setCustomAchievements] = useState<AchievementItem[]>(() =>
-    readStoredList<AchievementItem>(STORAGE_KEYS.achievements),
-  );
 
   useEffect(() => {
     const root = document.documentElement;
@@ -82,49 +58,22 @@ export function App() {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
     } catch {
       // ignore storage errors
     }
   }, [isDark]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(customProjects));
-    } catch {
-      // ignore
-    }
-  }, [customProjects]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.experiences, JSON.stringify(customExperiences));
-    } catch {
-      // ignore
-    }
-  }, [customExperiences]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.achievements, JSON.stringify(customAchievements));
-    } catch {
-      // ignore
-    }
-  }, [customAchievements]);
-
-  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsCommandOpen((prev) => !prev);
-      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
-        e.preventDefault();
-        setAddModalState({ open: true, tab: 'project' });
       } else if (e.key === 'Escape') {
         setIsCommandOpen(false);
         setInspectedProject(null);
         setMobileMenuOpen(false);
-        setAddModalState((prev) => ({ ...prev, open: false }));
+        setOwnerStudioOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -148,66 +97,24 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const allProjects = useMemo(
-    () => [...customProjects, ...INITIAL_PROJECTS],
-    [customProjects],
-  );
-  const allExperiences = useMemo(
-    () => [...customExperiences, ...INITIAL_EXPERIENCES],
-    [customExperiences],
-  );
-  const allAchievements = useMemo(
-    () => [...customAchievements, ...INITIAL_ACHIEVEMENTS],
-    [customAchievements],
-  );
-
-  const customCount =
-    customProjects.length + customExperiences.length + customAchievements.length;
-
   const counts = useMemo(
     () => ({
-      projects: allProjects.length,
-      experiences: allExperiences.length,
-      achievements: allAchievements.length,
-      allTracks: allProjects.length + allExperiences.length,
+      projects: portfolio.projects.length,
+      experiences: portfolio.experiences.length,
+      achievements: portfolio.achievements.length,
+      allTracks: portfolio.projects.length + portfolio.experiences.length,
       ai:
-        allProjects.filter((p) => p.tracks.includes('ai')).length +
-        allExperiences.filter((e) => e.tracks.includes('ai')).length,
+        portfolio.projects.filter((p) => p.tracks.includes('ai')).length +
+        portfolio.experiences.filter((e) => e.tracks.includes('ai')).length,
       backend:
-        allProjects.filter((p) => p.tracks.includes('backend')).length +
-        allExperiences.filter((e) => e.tracks.includes('backend')).length,
+        portfolio.projects.filter((p) => p.tracks.includes('backend')).length +
+        portfolio.experiences.filter((e) => e.tracks.includes('backend')).length,
       product:
-        allProjects.filter((p) => p.tracks.includes('product')).length +
-        allExperiences.filter((e) => e.tracks.includes('product')).length,
-      custom: customCount,
+        portfolio.projects.filter((p) => p.tracks.includes('product')).length +
+        portfolio.experiences.filter((e) => e.tracks.includes('product')).length,
     }),
-    [allProjects, allExperiences, allAchievements, customCount],
+    [portfolio],
   );
-
-  const handleExportJson = () => {
-    const payload = {
-      profile: PROFILE,
-      projects: allProjects,
-      experiences: allExperiences,
-      achievements: allAchievements,
-      exportedAt: new Date().toISOString(),
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'rahul-pal-portfolio.json';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleResetCustom = () => {
-    setCustomProjects([]);
-    setCustomExperiences([]);
-    setCustomAchievements([]);
-  };
 
   return (
     <div className="flex min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -216,8 +123,6 @@ export function App() {
         activeTrack={activeTrack}
         onSelectTrack={setActiveTrack}
         onOpenCommandPalette={() => setIsCommandOpen(true)}
-        onOpenAddModal={(tab = 'project') => setAddModalState({ open: true, tab })}
-        onExportJson={handleExportJson}
         counts={counts}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -232,48 +137,33 @@ export function App() {
           isDark={isDark}
           onToggleTheme={() => setIsDark((d) => !d)}
           onOpenCommandPalette={() => setIsCommandOpen(true)}
-          onOpenAddModal={(tab = 'project') => setAddModalState({ open: true, tab })}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          customCount={customCount}
+          isOwnerMode={isOwnerMode}
+          onOpenOwnerStudio={() => setOwnerStudioOpen(true)}
         />
 
         <main className="flex-1">
           <Hero
             activeTrack={activeTrack}
             onSelectTrack={setActiveTrack}
-            projects={allProjects}
+            projects={portfolio.projects}
             onInspectProject={setInspectedProject}
-            onOpenAddModal={(tab = 'project') => setAddModalState({ open: true, tab })}
           />
 
           <ProjectsSection
-            projects={allProjects}
+            projects={portfolio.projects}
             activeTrack={activeTrack}
             selectedSkill={selectedSkill}
             onClearSkill={() => setSelectedSkill(null)}
             onInspectProject={setInspectedProject}
-            onOpenAddProject={() => setAddModalState({ open: true, tab: 'project' })}
-            onDeleteCustomProject={(id) =>
-              setCustomProjects((prev) => prev.filter((p) => p.id !== id))
-            }
           />
 
           <ExperienceSection
-            experiences={allExperiences}
+            experiences={portfolio.experiences}
             activeTrack={activeTrack}
-            onOpenAddExperience={() => setAddModalState({ open: true, tab: 'experience' })}
-            onDeleteCustomExperience={(id) =>
-              setCustomExperiences((prev) => prev.filter((exp) => exp.id !== id))
-            }
           />
 
-          <AchievementsSection
-            achievements={allAchievements}
-            onOpenAddAchievement={() => setAddModalState({ open: true, tab: 'achievement' })}
-            onDeleteCustomAchievement={(id) =>
-              setCustomAchievements((prev) => prev.filter((a) => a.id !== id))
-            }
-          />
+          <AchievementsSection achievements={portfolio.achievements} />
 
           <SkillsSection
             activeTrack={activeTrack}
@@ -286,7 +176,7 @@ export function App() {
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
             <div>
               <div className="font-display text-sm font-black uppercase">
-                {PROFILE.name} · {PROFILE.location}
+                {portfolio.profile.name} · {portfolio.profile.location}
               </div>
               <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 Built with React, TypeScript &amp; Tailwind CSS · Press{' '}
@@ -296,21 +186,21 @@ export function App() {
 
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
               <a
-                href={`mailto:${PROFILE.email}`}
+                href={`mailto:${portfolio.profile.email}`}
                 className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1.5"
               >
                 <Mail className="h-3.5 w-3.5" />
-                {PROFILE.email}
+                {portfolio.profile.email}
               </a>
               <a
-                href={`tel:${PROFILE.phone}`}
+                href={`tel:${portfolio.profile.phone}`}
                 className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1.5"
               >
                 <Phone className="h-3.5 w-3.5" />
-                {PROFILE.phone}
+                {portfolio.profile.phone}
               </a>
               <a
-                href={PROFILE.github}
+                href={portfolio.profile.github}
                 target="_blank"
                 rel="noreferrer"
                 className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#F6D860] px-2.5 py-1.5 text-[#18181B]"
@@ -319,7 +209,7 @@ export function App() {
                 GitHub
               </a>
               <a
-                href={PROFILE.linkedin}
+                href={portfolio.profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#BAE6FD] px-2.5 py-1.5 text-[#18181B]"
@@ -337,18 +227,12 @@ export function App() {
         onClose={() => setInspectedProject(null)}
       />
 
-      {addModalState.open && (
-        <AddEntryModal
-          key={addModalState.tab}
-          isOpen={addModalState.open}
-          initialTab={addModalState.tab}
-          onClose={() => setAddModalState((prev) => ({ ...prev, open: false }))}
-          onAddProject={(proj) => setCustomProjects((prev) => [proj, ...prev])}
-          onAddExperience={(exp) => setCustomExperiences((prev) => [exp, ...prev])}
-          onAddAchievement={(ach) => setCustomAchievements((prev) => [ach, ...prev])}
-          onExportJson={handleExportJson}
-          onResetDefaults={handleResetCustom}
-          customCount={customCount}
+      {isOwnerMode && (
+        <OwnerStudioModal
+          isOpen={ownerStudioOpen}
+          onClose={() => setOwnerStudioOpen(false)}
+          portfolio={portfolio}
+          onUpdatePortfolio={setPortfolio}
         />
       )}
 
@@ -356,10 +240,9 @@ export function App() {
         <CommandPalette
           isOpen={isCommandOpen}
           onClose={() => setIsCommandOpen(false)}
-          projects={allProjects}
+          projects={portfolio.projects}
           onSelectTrack={setActiveTrack}
           onInspectProject={setInspectedProject}
-          onOpenAddModal={(tab) => setAddModalState({ open: true, tab })}
         />
       )}
     </div>
