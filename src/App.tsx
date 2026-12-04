@@ -9,6 +9,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
+import { Sidebar } from './components/Sidebar';
 import { SkillsSection } from './components/SkillsSection';
 import {
   INITIAL_ACHIEVEMENTS,
@@ -27,7 +28,7 @@ const STORAGE_KEYS = {
   projects: 'rahul_portfolio_custom_projects_v1',
   experiences: 'rahul_portfolio_custom_experiences_v1',
   achievements: 'rahul_portfolio_custom_achievements_v1',
-  theme: 'rahul_portfolio_theme_v1',
+  theme: 'rahul_portfolio_theme_v2',
 };
 
 function readStoredList<T>(key: string): T[] {
@@ -43,9 +44,12 @@ function readStoredList<T>(key: string): T[] {
 
 export function App() {
   const [activeTrack, setActiveTrack] = useState<CareerTrack>('all');
+  const [activeSection, setActiveSection] = useState<string>('top');
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [inspectedProject, setInspectedProject] = useState<ProjectItem | null>(null);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [addModalState, setAddModalState] = useState<{
     open: boolean;
     tab: 'project' | 'experience' | 'achievement';
@@ -54,9 +58,9 @@ export function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.theme);
-      return saved ? saved === 'dark' : true;
+      return saved ? saved === 'dark' : false;
     } catch {
-      return true;
+      return false;
     }
   });
 
@@ -113,14 +117,35 @@ export function App() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsCommandOpen((prev) => !prev);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        setAddModalState({ open: true, tab: 'project' });
       } else if (e.key === 'Escape') {
         setIsCommandOpen(false);
         setInspectedProject(null);
+        setMobileMenuOpen(false);
         setAddModalState((prev) => ({ ...prev, open: false }));
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const ids = ['top', 'projects', 'experience', 'achievements', 'skills'];
+    const onScroll = () => {
+      const y = window.scrollY + 140;
+      let current = 'top';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const allProjects = useMemo(
@@ -138,6 +163,26 @@ export function App() {
 
   const customCount =
     customProjects.length + customExperiences.length + customAchievements.length;
+
+  const counts = useMemo(
+    () => ({
+      projects: allProjects.length,
+      experiences: allExperiences.length,
+      achievements: allAchievements.length,
+      allTracks: allProjects.length + allExperiences.length,
+      ai:
+        allProjects.filter((p) => p.tracks.includes('ai')).length +
+        allExperiences.filter((e) => e.tracks.includes('ai')).length,
+      backend:
+        allProjects.filter((p) => p.tracks.includes('backend')).length +
+        allExperiences.filter((e) => e.tracks.includes('backend')).length,
+      product:
+        allProjects.filter((p) => p.tracks.includes('product')).length +
+        allExperiences.filter((e) => e.tracks.includes('product')).length,
+      custom: customCount,
+    }),
+    [allProjects, allExperiences, allAchievements, customCount],
+  );
 
   const handleExportJson = () => {
     const payload = {
@@ -165,107 +210,127 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <Navbar
+    <div className="flex min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <Sidebar
+        activeSection={activeSection}
         activeTrack={activeTrack}
         onSelectTrack={setActiveTrack}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((d) => !d)}
         onOpenCommandPalette={() => setIsCommandOpen(true)}
         onOpenAddModal={(tab = 'project') => setAddModalState({ open: true, tab })}
-        customCount={customCount}
+        onExportJson={handleExportJson}
+        counts={counts}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
       />
 
-      <main>
-        <Hero activeTrack={activeTrack} onSelectTrack={setActiveTrack} />
-
-        <ProjectsSection
-          projects={allProjects}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Navbar
           activeTrack={activeTrack}
-          selectedSkill={selectedSkill}
-          onClearSkill={() => setSelectedSkill(null)}
-          onInspectProject={setInspectedProject}
-          onOpenAddProject={() => setAddModalState({ open: true, tab: 'project' })}
-          onDeleteCustomProject={(id) =>
-            setCustomProjects((prev) => prev.filter((p) => p.id !== id))
-          }
+          onSelectTrack={setActiveTrack}
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((d) => !d)}
+          onOpenCommandPalette={() => setIsCommandOpen(true)}
+          onOpenAddModal={(tab = 'project') => setAddModalState({ open: true, tab })}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          customCount={customCount}
         />
 
-        <ExperienceSection
-          experiences={allExperiences}
-          activeTrack={activeTrack}
-          onOpenAddExperience={() => setAddModalState({ open: true, tab: 'experience' })}
-          onDeleteCustomExperience={(id) =>
-            setCustomExperiences((prev) => prev.filter((exp) => exp.id !== id))
-          }
-        />
+        <main className="flex-1">
+          <Hero
+            activeTrack={activeTrack}
+            onSelectTrack={setActiveTrack}
+            projects={allProjects}
+            onInspectProject={setInspectedProject}
+            onOpenAddModal={(tab = 'project') => setAddModalState({ open: true, tab })}
+          />
 
-        <AchievementsSection
-          achievements={allAchievements}
-          onOpenAddAchievement={() => setAddModalState({ open: true, tab: 'achievement' })}
-          onDeleteCustomAchievement={(id) =>
-            setCustomAchievements((prev) => prev.filter((a) => a.id !== id))
-          }
-        />
+          <ProjectsSection
+            projects={allProjects}
+            activeTrack={activeTrack}
+            selectedSkill={selectedSkill}
+            onClearSkill={() => setSelectedSkill(null)}
+            onInspectProject={setInspectedProject}
+            onOpenAddProject={() => setAddModalState({ open: true, tab: 'project' })}
+            onDeleteCustomProject={(id) =>
+              setCustomProjects((prev) => prev.filter((p) => p.id !== id))
+            }
+          />
 
-        <SkillsSection
-          activeTrack={activeTrack}
-          selectedSkill={selectedSkill}
-          onSelectSkill={setSelectedSkill}
-        />
-      </main>
+          <ExperienceSection
+            experiences={allExperiences}
+            activeTrack={activeTrack}
+            onOpenAddExperience={() => setAddModalState({ open: true, tab: 'experience' })}
+            onDeleteCustomExperience={(id) =>
+              setCustomExperiences((prev) => prev.filter((exp) => exp.id !== id))
+            }
+          />
 
-      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 sm:px-6">
-          <div>
-            <div className="font-mono text-sm font-semibold">
-              {PROFILE.name} <span className="text-cyan-400">·</span> {PROFILE.location}
+          <AchievementsSection
+            achievements={allAchievements}
+            onOpenAddAchievement={() => setAddModalState({ open: true, tab: 'achievement' })}
+            onDeleteCustomAchievement={(id) =>
+              setCustomAchievements((prev) => prev.filter((a) => a.id !== id))
+            }
+          />
+
+          <SkillsSection
+            activeTrack={activeTrack}
+            selectedSkill={selectedSkill}
+            onSelectSkill={setSelectedSkill}
+          />
+        </main>
+
+        <footer className="border-t-2 border-[var(--border-ink)] bg-[var(--bg-surface)] px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="font-display text-sm font-black uppercase">
+                {PROFILE.name} · {PROFILE.location}
+              </div>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Built with React, TypeScript &amp; Tailwind CSS · Press{' '}
+                <kbd className="kbd-key">Ctrl</kbd> <kbd className="kbd-key">K</kbd> to search
+              </p>
             </div>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Built with React, TypeScript & Tailwind CSS · Press{' '}
-              <kbd className="rounded border border-[var(--border-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
-                Ctrl + K
-              </kbd>{' '}
-              for quick actions.
-            </p>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-1.5 hover:text-cyan-400"
-            >
-              <Mail className="h-3.5 w-3.5" />
-              {PROFILE.email}
-            </a>
-            <a
-              href={`tel:${PROFILE.phone}`}
-              className="inline-flex items-center gap-1.5 hover:text-cyan-400"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              {PROFILE.phone}
-            </a>
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-cyan-400"
-            >
-              <GitHubIcon className="h-3.5 w-3.5" />
-              GitHub
-            </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-cyan-400"
-            >
-              <LinkedInIcon className="h-3.5 w-3.5" />
-              LinkedIn
-            </a>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1.5"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                {PROFILE.email}
+              </a>
+              <a
+                href={`tel:${PROFILE.phone}`}
+                className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1.5"
+              >
+                <Phone className="h-3.5 w-3.5" />
+                {PROFILE.phone}
+              </a>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#F6D860] px-2.5 py-1.5 text-[#18181B]"
+              >
+                <GitHubIcon className="h-3.5 w-3.5" />
+                GitHub
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#BAE6FD] px-2.5 py-1.5 text-[#18181B]"
+              >
+                <LinkedInIcon className="h-3.5 w-3.5" />
+                LinkedIn
+              </a>
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
 
       <ProjectModal
         project={inspectedProject}
@@ -274,6 +339,7 @@ export function App() {
 
       {addModalState.open && (
         <AddEntryModal
+          key={addModalState.tab}
           isOpen={addModalState.open}
           initialTab={addModalState.tab}
           onClose={() => setAddModalState((prev) => ({ ...prev, open: false }))}

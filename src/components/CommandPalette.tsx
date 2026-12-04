@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Command, Plus, Search, X } from 'lucide-react';
+import { ArrowRight, Plus, Search, X } from 'lucide-react';
 import type { CareerTrack, ProjectItem } from '../types/portfolio';
 
 interface CommandPaletteProps {
@@ -23,6 +23,12 @@ export function CommandPalette({
 
   const actions = useMemo(() => {
     const base = [
+      {
+        id: 'nav-top',
+        group: 'Navigate',
+        label: 'Jump to Overview',
+        run: () => document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' }),
+      },
       {
         id: 'nav-projects',
         group: 'Navigate',
@@ -73,25 +79,25 @@ export function CommandPalette({
       },
       {
         id: 'add-proj',
-        group: 'Portfolio Studio',
+        group: 'Studio',
         label: 'Add New Project',
         run: () => onOpenAddModal('project'),
       },
       {
         id: 'add-exp',
-        group: 'Portfolio Studio',
+        group: 'Studio',
         label: 'Add New Experience',
         run: () => onOpenAddModal('experience'),
       },
       {
         id: 'add-ach',
-        group: 'Portfolio Studio',
+        group: 'Studio',
         label: 'Add New Achievement',
         run: () => onOpenAddModal('achievement'),
       },
       ...projects.map((p) => ({
         id: `proj-${p.id}`,
-        group: 'Inspect Project',
+        group: 'Inspect',
         label: `${p.title} — ${p.subtitle}`,
         run: () => onInspectProject(p),
       })),
@@ -110,34 +116,34 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-20 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl"
+        className="brutal-card w-full max-w-lg overflow-hidden rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] px-4 py-3">
-          <Search className="h-4 w-4 text-cyan-400" />
+        <div className="flex items-center gap-2.5 border-b-2 border-[var(--border-ink)] px-4 py-3">
+          <Search className="h-4 w-4" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects, switch career lens, or add entry..."
-            className="w-full bg-transparent text-sm outline-none"
+            className="w-full bg-transparent text-sm font-medium outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="brutal-btn cursor-pointer rounded-md bg-[var(--bg-elevated)] p-1"
           >
-            <X className="h-4 w-4" />
+            <X className="h-3.5 w-3.5" />
           </button>
         </div>
 
         <div className="max-h-80 overflow-y-auto p-2">
           {actions.length === 0 ? (
-            <div className="p-6 text-center text-xs text-[var(--text-secondary)]">
+            <div className="p-6 text-center text-xs font-medium text-[var(--text-secondary)]">
               No matching commands.
             </div>
           ) : (
@@ -149,28 +155,26 @@ export function CommandPalette({
                   action.run();
                   onClose();
                 }}
-                className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors hover:bg-cyan-500/12"
+                className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-[#F6D860] hover:text-[#18181B]"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-cyan-400">
+                  <span className="rounded border border-[#18181B] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#18181B]">
                     {action.group}
                   </span>
                   <span>{action.label}</span>
                 </div>
-                {action.group === 'Portfolio Studio' ? (
-                  <Plus className="h-3.5 w-3.5 text-cyan-400" />
+                {action.group === 'Studio' ? (
+                  <Plus className="h-3.5 w-3.5" />
                 ) : (
-                  <ArrowRight className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 )}
               </button>
             ))
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-2 font-mono text-[11px] text-[var(--text-secondary)]">
-          <span className="inline-flex items-center gap-1">
-            <Command className="h-3 w-3" /> K to toggle
-          </span>
+        <div className="flex items-center justify-between border-t-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] px-4 py-2 font-mono text-[11px] font-semibold">
+          <span>Ctrl + K to toggle</span>
           <span>ESC to close</span>
         </div>
       </div>

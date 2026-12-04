@@ -30,26 +30,26 @@ function MarginInteractiveDemo() {
       status: 'AUTHORIZED',
     },
     {
-      label: 'Step 1 · Gemini Reasoning Call',
+      label: 'Step 1 · Gemini LLM',
       amount: '-$0.42',
       ledger: 'WAL_COMMIT · idemp=p1_llm · spent=$0.42',
       status: 'SETTLED',
     },
     {
-      label: 'Step 2 · Web Search Provider',
+      label: 'Step 2 · Web Search',
       amount: '-$0.38',
       ledger: 'WAL_COMMIT · idemp=p2_srch · spent=$0.80',
       status: 'SETTLED',
     },
     {
-      label: 'Step 3 · Financial Data Lookup',
+      label: 'Step 3 · Data Lookup',
       amount: '-$0.67',
       ledger: 'WAL_COMMIT · idemp=p3_data · spent=$1.47',
       status: 'SETTLED',
     },
     {
-      label: 'Startup Sweeper & Reconcile',
-      amount: '$1.47 captured · $0.53 released',
+      label: 'Startup Sweeper',
+      amount: '$1.47 captured',
       ledger: 'RECONCILED · Ledger == x402 == Airwallex (0 violations)',
       status: 'VERIFIED',
     },
@@ -58,17 +58,17 @@ function MarginInteractiveDemo() {
   const current = steps[stepIndex];
 
   return (
-    <div className="rounded-xl border border-cyan-500/30 bg-[var(--bg-elevated)]/70 p-4">
+    <div className="rounded-xl border-2 border-[#18181B] bg-[#FEF9C3] p-4 text-[#18181B] shadow-[3px_3px_0_var(--shadow-ink)]">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-cyan-400">
+        <div className="flex items-center gap-2 text-xs font-extrabold uppercase">
           <DollarSign className="h-4 w-4" />
-          <span>Interactive Ledger Reconciliation Simulator ($1.47 Run)</span>
+          <span>Ledger Reconciliation Simulator ($1.47 Run)</span>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setStepIndex((prev) => (prev + 1) % steps.length)}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-cyan-500 px-2.5 py-1 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+            className="brutal-btn inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#18181B] px-2.5 py-1 text-xs font-bold text-white"
           >
             <Play className="h-3 w-3" />
             {stepIndex === steps.length - 1 ? 'Replay Run' : 'Next Step'}
@@ -76,7 +76,7 @@ function MarginInteractiveDemo() {
           <button
             type="button"
             onClick={() => setStepIndex(0)}
-            className="inline-flex cursor-pointer items-center rounded-lg border border-[var(--border-subtle)] p-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="brutal-btn inline-flex cursor-pointer items-center rounded-lg bg-white p-1.5 text-xs text-[#18181B]"
             title="Reset"
           >
             <RotateCcw className="h-3 w-3" />
@@ -90,22 +90,22 @@ function MarginInteractiveDemo() {
             key={s.label}
             type="button"
             onClick={() => setStepIndex(idx)}
-            className={`cursor-pointer rounded-lg border p-2 text-left transition-all ${
+            className={`cursor-pointer rounded-lg border-2 border-[#18181B] p-2 text-left transition-all ${
               idx <= stepIndex
-                ? 'border-cyan-500/45 bg-cyan-500/10'
-                : 'border-[var(--border-subtle)] opacity-50'
+                ? 'bg-white shadow-[2px_2px_0_#18181B]'
+                : 'bg-white/50 opacity-60'
             }`}
           >
-            <div className="font-mono text-[10px] text-cyan-400">0{idx + 1}</div>
-            <div className="mt-0.5 text-[11px] font-medium leading-tight">{s.label}</div>
-            <div className="mt-1 font-mono text-[10px] text-emerald-400">{s.amount}</div>
+            <div className="font-mono text-[10px] font-bold">0{idx + 1}</div>
+            <div className="mt-0.5 text-[11px] font-bold leading-tight">{s.label}</div>
+            <div className="mt-1 font-mono text-[10px] font-bold text-emerald-700">{s.amount}</div>
           </button>
         ))}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 font-mono text-xs">
-        <span className="text-[var(--text-secondary)]">{current.ledger}</span>
-        <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-[#18181B] bg-white px-3 py-2 font-mono text-xs">
+        <span className="font-semibold">{current.ledger}</span>
+        <span className="rounded border border-[#18181B] bg-[#74E39A] px-2 py-0.5 text-[11px] font-bold">
           {current.status}
         </span>
       </div>
@@ -141,11 +141,11 @@ function OpsPilotInteractiveDemo() {
   const active = scenarios[scenario];
 
   return (
-    <div className="rounded-xl border border-cyan-500/30 bg-[var(--bg-elevated)]/70 p-4">
+    <div className="rounded-xl border-2 border-[#18181B] bg-[#EDE9FE] p-4 text-[#18181B] shadow-[3px_3px_0_var(--shadow-ink)]">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-cyan-400">
+        <div className="flex items-center gap-2 text-xs font-extrabold uppercase">
           <Activity className="h-4 w-4" />
-          <span>Interactive Incident Copilot Simulator (92% RCA Accuracy / 135 Runs)</span>
+          <span>Incident Copilot Simulator (92% RCA / 135 Runs)</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {(['timeout', 'throttle', 'deploy'] as const).map((key) => (
@@ -156,10 +156,10 @@ function OpsPilotInteractiveDemo() {
                 setScenario(key);
                 setApproved(false);
               }}
-              className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] capitalize transition-colors ${
+              className={`cursor-pointer rounded-md border-[1.5px] border-[#18181B] px-2.5 py-1 font-mono text-[11px] font-bold ${
                 scenario === key
-                  ? 'bg-cyan-500 text-slate-950 font-semibold'
-                  : 'border border-[var(--border-subtle)] text-[var(--text-secondary)]'
+                  ? 'bg-[#18181B] text-white'
+                  : 'bg-white text-[#18181B]'
               }`}
             >
               {key === 'timeout' ? 'Lambda Timeout' : key === 'throttle' ? 'DynamoDB Throttle' : 'Bad Deploy'}
@@ -169,42 +169,40 @@ function OpsPilotInteractiveDemo() {
       </div>
 
       <div className="space-y-2 text-xs">
-        <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div className="flex items-start gap-2 rounded-lg border-2 border-[#18181B] bg-[#FEF08A] p-2.5">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
-            <div className="font-mono text-[11px] font-semibold text-amber-300">{active.alarm}</div>
-            <div className="text-[11px] text-[var(--text-secondary)]">
+            <div className="font-mono text-[11px] font-bold">{active.alarm}</div>
+            <div className="text-[11px] font-medium">
               EventBridge → 30-min Correlator (DynamoDB conditional write idempotency)
             </div>
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
+        <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-semibold text-cyan-400">
+            <span className="font-mono text-[11px] font-bold">
               Amazon Bedrock Evidence-Backed RCA
             </span>
-            <span className="font-mono text-[11px] text-emerald-400">
+            <span className="rounded border border-[#18181B] bg-[#74E39A] px-1.5 py-0.5 font-mono text-[10px] font-bold">
               Confidence: {active.confidence}
             </span>
           </div>
-          <p className="mt-1 text-[var(--text-secondary)]">{active.rca}</p>
+          <p className="mt-1 font-medium text-[#3F3F46]">{active.rca}</p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-[#18181B] bg-white p-2.5">
           <div>
-            <div className="font-mono text-[10px] uppercase text-[var(--text-secondary)]">
+            <div className="font-mono text-[10px] font-bold uppercase text-[#52525B]">
               Proposed State-Changing Remediation
             </div>
-            <div className="font-medium text-[var(--text-primary)]">{active.action}</div>
+            <div className="font-bold">{active.action}</div>
           </div>
           <button
             type="button"
             onClick={() => setApproved((v) => !v)}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-              approved
-                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400'
+            className={`brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
+              approved ? 'bg-[#74E39A] text-[#18181B]' : 'bg-[#F6D860] text-[#18181B]'
             }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -223,25 +221,25 @@ function ExportSaathiInteractiveDemo() {
       q: 'What phytosanitary documentation is required for spice exports to the EU?',
       answer:
         'Exporters must submit an official Phytosanitary Certificate issued by the NPPO alongside aflatoxin/EtO lab clearance per Regulation (EU) 2019/1793.',
-      citation: 'DGFT Compliance Annex-IV §3.2 (Retrieved Top-1 via Textract + Vector Search)',
-      status: 'Supported by Citation (9/12 Verified Set)',
+      citation: 'DGFT Compliance Annex-IV §3.2 (Top-1 via Textract + Vector Search)',
+      status: 'Supported (9/12 Verified Set)',
     },
     {
       q: 'Which RoDTEP HS-code conditions apply to processed textile consignments?',
       answer:
         'Eligible chapters under Appendix 4R require shipping bill declaration code RODTEPY and exclude Advance Authorization imports.',
-      citation: 'CBIC Notification No. 76/2023-Customs §4(b) (Retrieved Top-2)',
-      status: 'Supported by Citation (10/12 Top-5 Retrieval)',
+      citation: 'CBIC Notification No. 76/2023-Customs §4(b) (Top-2)',
+      status: 'Supported (10/12 Top-5 Retrieval)',
     },
   ];
   const item = queries[queryIdx];
 
   return (
-    <div className="rounded-xl border border-cyan-500/30 bg-[var(--bg-elevated)]/70 p-4">
+    <div className="rounded-xl border-2 border-[#18181B] bg-[#DCFCE7] p-4 text-[#18181B] shadow-[3px_3px_0_var(--shadow-ink)]">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-cyan-400">
+        <div className="flex items-center gap-2 text-xs font-extrabold uppercase">
           <FileText className="h-4 w-4" />
-          <span>Interactive Grounded RAG Citation Inspector</span>
+          <span>Grounded RAG Citation Inspector</span>
         </div>
         <div className="flex gap-1.5">
           {queries.map((_, idx) => (
@@ -249,10 +247,8 @@ function ExportSaathiInteractiveDemo() {
               key={idx}
               type="button"
               onClick={() => setQueryIdx(idx)}
-              className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] ${
-                queryIdx === idx
-                  ? 'bg-cyan-500 font-semibold text-slate-950'
-                  : 'border border-[var(--border-subtle)] text-[var(--text-secondary)]'
+              className={`cursor-pointer rounded-md border-[1.5px] border-[#18181B] px-2.5 py-1 font-mono text-[11px] font-bold ${
+                queryIdx === idx ? 'bg-[#18181B] text-white' : 'bg-white text-[#18181B]'
               }`}
             >
               Query #{idx + 1}
@@ -262,15 +258,17 @@ function ExportSaathiInteractiveDemo() {
       </div>
 
       <div className="space-y-2 text-xs">
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
-          <span className="font-mono text-[10px] uppercase text-[var(--text-secondary)]">Prompt: </span>
-          <span className="font-medium">{item.q}</span>
+        <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+          <span className="font-mono text-[10px] font-bold uppercase text-[#52525B]">Prompt: </span>
+          <span className="font-bold">{item.q}</span>
         </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
-          <p className="leading-relaxed text-[var(--text-primary)]">{item.answer}</p>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2 font-mono text-[11px]">
-            <span className="text-cyan-400">Source: {item.citation}</span>
-            <span className="text-emerald-400">{item.status}</span>
+        <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+          <p className="leading-relaxed font-medium">{item.answer}</p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#D4D4D8] pt-2 font-mono text-[11px]">
+            <span className="font-bold">Source: {item.citation}</span>
+            <span className="rounded border border-[#18181B] bg-[#74E39A] px-1.5 py-0.5 font-bold">
+              {item.status}
+            </span>
           </div>
         </div>
       </div>
@@ -288,11 +286,11 @@ function ApexInteractiveDemo() {
   const current = cities[cityIdx];
 
   return (
-    <div className="rounded-xl border border-cyan-500/30 bg-[var(--bg-elevated)]/70 p-4">
+    <div className="rounded-xl border-2 border-[#18181B] bg-[#E0F2FE] p-4 text-[#18181B] shadow-[3px_3px_0_var(--shadow-ink)]">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-cyan-400">
+        <div className="flex items-center gap-2 text-xs font-extrabold uppercase">
           <Cpu className="h-4 w-4" />
-          <span>Multi-Store Telemetry & Idempotent POS Correlator (40 Stores / 8 Cities)</span>
+          <span>Multi-Store Telemetry &amp; POS Correlator (40 Stores / 8 Cities)</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {cities.map((c, idx) => (
@@ -300,10 +298,8 @@ function ApexInteractiveDemo() {
               key={c.city}
               type="button"
               onClick={() => setCityIdx(idx)}
-              className={`cursor-pointer rounded-md px-2 py-1 font-mono text-[11px] ${
-                cityIdx === idx
-                  ? 'bg-cyan-500 font-semibold text-slate-950'
-                  : 'border border-[var(--border-subtle)] text-[var(--text-secondary)]'
+              className={`cursor-pointer rounded-md border-[1.5px] border-[#18181B] px-2 py-1 font-mono text-[11px] font-bold ${
+                cityIdx === idx ? 'bg-[#18181B] text-white' : 'bg-white text-[#18181B]'
               }`}
             >
               {c.city.split(' ')[0]}
@@ -313,21 +309,21 @@ function ApexInteractiveDemo() {
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
-          <div className="text-[10px] text-[var(--text-secondary)]">CCTV Footfall</div>
-          <div className="mt-0.5 font-mono text-base font-bold text-cyan-400">{current.footfall}</div>
+        <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+          <div className="text-[10px] font-bold text-[#52525B]">CCTV Footfall</div>
+          <div className="mt-0.5 font-mono text-base font-black">{current.footfall}</div>
         </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
-          <div className="text-[10px] text-[var(--text-secondary)]">POS Checkouts</div>
-          <div className="mt-0.5 font-mono text-base font-bold text-emerald-400">{current.posTx}</div>
+        <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+          <div className="text-[10px] font-bold text-[#52525B]">POS Checkouts</div>
+          <div className="mt-0.5 font-mono text-base font-black text-emerald-700">{current.posTx}</div>
         </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
-          <div className="text-[10px] text-[var(--text-secondary)]">Conversion</div>
-          <div className="mt-0.5 font-mono text-base font-bold text-amber-400">{current.conversion}</div>
+        <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+          <div className="text-[10px] font-bold text-[#52525B]">Conversion</div>
+          <div className="mt-0.5 font-mono text-base font-black">{current.conversion}</div>
         </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5">
-          <div className="text-[10px] text-[var(--text-secondary)]">Dupes Prevented</div>
-          <div className="mt-0.5 font-mono text-base font-bold">{current.dupesBlocked}</div>
+        <div className="rounded-lg border-2 border-[#18181B] bg-white p-2.5">
+          <div className="text-[10px] font-bold text-[#52525B]">Dupes Blocked</div>
+          <div className="mt-0.5 font-mono text-base font-black">{current.dupesBlocked}</div>
         </div>
       </div>
     </div>
@@ -339,37 +335,37 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-2xl"
+        className="brutal-card max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b-2 border-[var(--border-ink)] pb-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-medium text-cyan-400">
+              <span className="rounded-md border-[1.5px] border-[#18181B] bg-[#F6D860] px-2 py-0.5 font-mono text-xs font-bold text-[#18181B]">
                 {project.year}
               </span>
               {project.tracks.map((track) => (
                 <span
                   key={track}
-                  className="rounded-md border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[11px] uppercase text-[var(--text-secondary)]"
+                  className="rounded-md border-[1.5px] border-[var(--border-ink)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] font-bold uppercase"
                 >
                   {track}
                 </span>
               ))}
             </div>
-            <h3 className="mt-2 text-2xl font-bold">{project.title}</h3>
-            <p className="text-sm text-[var(--text-secondary)]">{project.subtitle}</p>
+            <h3 className="mt-2 font-display text-2xl font-black">{project.title}</h3>
+            <p className="text-sm font-medium text-[var(--text-secondary)]">{project.subtitle}</p>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="cursor-pointer rounded-lg border border-[var(--border-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="brutal-btn cursor-pointer rounded-lg bg-[var(--bg-elevated)] p-2"
           >
             <X className="h-4 w-4" />
           </button>
@@ -379,12 +375,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.metrics.length > 0 && (
           <div className="mt-4 grid grid-cols-3 gap-2.5">
             {project.metrics.map((m) => (
-              <div
-                key={m.label}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-3"
-              >
-                <div className="font-mono text-lg font-bold text-cyan-400">{m.value}</div>
-                <div className="text-xs text-[var(--text-secondary)]">{m.label}</div>
+              <div key={m.label} className="brutal-card-sm rounded-xl bg-[var(--bg-elevated)] p-3">
+                <div className="font-mono text-lg font-black">{m.value}</div>
+                <div className="text-xs font-medium text-[var(--text-secondary)]">{m.label}</div>
               </div>
             ))}
           </div>
@@ -403,22 +396,22 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         {/* Architecture Flow */}
         {project.architectureSteps.length > 0 && (
           <div className="mt-5">
-            <h4 className="mb-2.5 font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+            <h4 className="mb-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
               System Architecture Pipeline
             </h4>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-2.5 sm:grid-cols-2">
               {project.architectureSteps.map((node) => (
                 <div
                   key={node.step}
-                  className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3"
+                  className="flex items-start gap-2.5 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] p-3"
                 >
-                  <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-400">
+                  <span className="rounded border border-[#18181B] bg-[#F6D860] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#18181B]">
                     {node.step}
                   </span>
                   <div>
-                    <div className="flex items-center gap-1 text-xs font-semibold">
+                    <div className="flex items-center gap-1 text-xs font-bold">
                       {node.component}
-                      <ChevronRight className="h-3 w-3 text-cyan-400" />
+                      <ChevronRight className="h-3 w-3" />
                     </div>
                     <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{node.detail}</p>
                   </div>
@@ -430,13 +423,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {/* Highlights */}
         <div className="mt-5">
-          <h4 className="mb-2.5 font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-            Engineering & Product Highlights
+          <h4 className="mb-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+            Engineering &amp; Product Highlights
           </h4>
           <ul className="space-y-2">
             {project.highlights.map((bullet, idx) => (
               <li key={idx} className="flex items-start gap-2 text-sm text-[var(--text-secondary)]">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <span>{bullet}</span>
               </li>
             ))}
@@ -444,12 +437,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Tech & Footer */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-[var(--border-subtle)] pt-4">
           <div className="flex flex-wrap gap-1.5">
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px]"
+                className="rounded-md border-[1.5px] border-[var(--border-ink)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] font-semibold"
               >
                 {t}
               </span>
@@ -461,7 +454,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+              className="brutal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#F6D860] px-3.5 py-2 text-xs font-bold text-[#18181B]"
             >
               View on GitHub
               <ExternalLink className="h-3.5 w-3.5" />

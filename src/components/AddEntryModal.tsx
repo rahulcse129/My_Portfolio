@@ -94,12 +94,6 @@ export function AddEntryModal({
       githubUrl: projGithub.trim() || undefined,
       isCustom: true,
     });
-    setProjTitle('');
-    setProjSubtitle('');
-    setProjTech('');
-    setProjMetric('');
-    setProjSummary('');
-    setProjHighlights('');
     onClose();
   };
 
@@ -128,13 +122,6 @@ export function AddEntryModal({
       tags: tags.length > 0 ? tags : [expTrack.toUpperCase()],
       isCustom: true,
     });
-    setExpCompany('');
-    setExpRole('');
-    setExpLocation('');
-    setExpPeriod('');
-    setExpSummary('');
-    setExpHighlights('');
-    setExpTags('');
     onClose();
   };
 
@@ -151,51 +138,48 @@ export function AddEntryModal({
       description: achDesc.trim() || `${achTitle.trim()} awarded by ${achIssuer.trim()}.`,
       isCustom: true,
     });
-    setAchTitle('');
-    setAchIssuer('');
-    setAchReward('');
-    setAchDesc('');
     onClose();
   };
 
   const inputClass =
-    'w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm outline-none transition-colors focus:border-cyan-500/60';
+    'w-full rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-primary)] px-3 py-2 text-sm font-medium outline-none focus:bg-[var(--bg-surface)]';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-2xl"
+        className="brutal-card max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+        <div className="flex items-start justify-between gap-3 border-b-2 border-[var(--border-ink)] pb-4">
           <div>
-            <h3 className="text-lg font-bold">Portfolio Studio — Add & Manage Entries</h3>
+            <h3 className="font-display text-lg font-black uppercase">
+              Portfolio Studio — Add &amp; Manage
+            </h3>
             <p className="text-xs text-[var(--text-secondary)]">
-              Add new projects, experiences, or achievements directly (auto-saved in browser storage).
+              Add new projects, experiences, or achievements (auto-saved in browser storage).
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="brutal-btn cursor-pointer rounded-lg bg-[var(--bg-elevated)] p-1.5"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Tabs */}
-        <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1">
+        <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] p-1">
           {(['project', 'experience', 'achievement'] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold capitalize transition-colors ${
+              className={`cursor-pointer rounded-lg py-1.5 text-xs font-bold capitalize transition-colors ${
                 tab === t
-                  ? 'bg-cyan-500 text-slate-950'
+                  ? 'border-2 border-[#18181B] bg-[#F6D860] text-[#18181B]'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -233,8 +217,8 @@ export function AddEntryModal({
                 onChange={(e) => setProjTrack(e.target.value as Exclude<CareerTrack, 'all'>)}
                 className={inputClass}
               >
-                <option value="backend">Backend & Cloud</option>
-                <option value="ai">AI & LLM</option>
+                <option value="backend">Backend &amp; Cloud</option>
+                <option value="ai">AI &amp; LLM</option>
                 <option value="product">Product</option>
               </select>
               <input
@@ -273,7 +257,7 @@ export function AddEntryModal({
             />
             <button
               type="submit"
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-cyan-500 py-2.5 text-sm font-semibold text-slate-950 hover:bg-cyan-400"
+              className="brutal-btn inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#F6D860] py-2.5 text-sm font-bold text-[#18181B]"
             >
               <Plus className="h-4 w-4" />
               Save Project to Portfolio
@@ -317,8 +301,8 @@ export function AddEntryModal({
                 onChange={(e) => setExpTrack(e.target.value as Exclude<CareerTrack, 'all'>)}
                 className={inputClass}
               >
-                <option value="backend">Backend & Cloud</option>
-                <option value="ai">AI & LLM</option>
+                <option value="backend">Backend &amp; Cloud</option>
+                <option value="ai">AI &amp; LLM</option>
                 <option value="product">Product</option>
               </select>
             </div>
@@ -344,7 +328,7 @@ export function AddEntryModal({
             />
             <button
               type="submit"
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-cyan-500 py-2.5 text-sm font-semibold text-slate-950 hover:bg-cyan-400"
+              className="brutal-btn inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#74E39A] py-2.5 text-sm font-bold text-[#18181B]"
             >
               <Plus className="h-4 w-4" />
               Save Experience to Portfolio
@@ -403,7 +387,7 @@ export function AddEntryModal({
             />
             <button
               type="submit"
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-amber-500 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-400"
+              className="brutal-btn inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#F6D860] py-2.5 text-sm font-bold text-[#18181B]"
             >
               <Plus className="h-4 w-4" />
               Save Achievement to Portfolio
@@ -411,12 +395,11 @@ export function AddEntryModal({
           </form>
         )}
 
-        {/* Export & Reset Footer */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[var(--border-subtle)] pt-4">
           <button
             type="button"
             onClick={onExportJson}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-bold"
           >
             <Download className="h-3.5 w-3.5" />
             Export Portfolio JSON
@@ -426,7 +409,7 @@ export function AddEntryModal({
             <button
               type="button"
               onClick={onResetDefaults}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-rose-500/30 px-3 py-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/10"
+              className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#FECACA] px-3 py-1.5 text-xs font-bold text-[#18181B]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Clear {customCount} Custom Entry(s)

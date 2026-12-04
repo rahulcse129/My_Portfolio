@@ -1,210 +1,344 @@
 import { useState } from 'react';
 import {
-  ArrowUpRight,
+  ArrowRight,
+  Bot,
+  Briefcase,
   Check,
   Copy,
-  GraduationCap,
-  Layers,
+  Cpu,
+  DollarSign,
+  FileText,
   Mail,
-  MapPin,
-  Phone,
-  Sparkles,
+  Plus,
+  Rocket,
+  Server,
+  Trophy,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
-import type { CareerTrack } from '../types/portfolio';
-import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import type { CareerTrack, ProjectItem } from '../types/portfolio';
 
 interface HeroProps {
   activeTrack: CareerTrack;
   onSelectTrack: (track: CareerTrack) => void;
+  projects: ProjectItem[];
+  onInspectProject: (project: ProjectItem) => void;
+  onOpenAddModal: (tab?: 'project' | 'experience' | 'achievement') => void;
 }
 
-const TRACK_OPTIONS: { id: CareerTrack; label: string; sub: string }[] = [
-  { id: 'all', label: 'All Tracks', sub: 'Complete Overview' },
-  { id: 'ai', label: 'AI & LLM Systems', sub: 'RAG · Agents · Bedrock' },
-  { id: 'backend', label: 'Backend & Cloud', sub: 'AWS · CI/CD · Ledgers' },
-  { id: 'product', label: 'Product & Founder', sub: 'PRDs · 0-to-1 · Metrics' },
-];
+const HEADLINE_BY_TRACK: Record<
+  CareerTrack,
+  { line1: string; line2: string; line3Prefix: string; highlight: string }
+> = {
+  all: {
+    line1: 'SYSTEMS YOU',
+    line2: 'CAN RELY ON.',
+    line3Prefix: 'SHIPPED IN',
+    highlight: 'PRODUCTION.',
+  },
+  ai: {
+    line1: 'GROUNDED LLM',
+    line2: 'AGENTS & RAG.',
+    line3Prefix: 'BUILT FOR',
+    highlight: 'ACCURACY.',
+  },
+  backend: {
+    line1: 'CRASH-SAFE',
+    line2: 'CLOUD & APIS.',
+    line3Prefix: 'RECONCILED',
+    highlight: 'TO THE CENT.',
+  },
+  product: {
+    line1: '0-TO-1 SPECS.',
+    line2: 'FAST SHIPPING.',
+    line3Prefix: 'OWNED BY',
+    highlight: 'OUTCOMES.',
+  },
+};
 
-export function Hero({ activeTrack, onSelectTrack }: HeroProps) {
-  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+export function Hero({
+  activeTrack,
+  onSelectTrack,
+  projects,
+  onInspectProject,
+  onOpenAddModal,
+}: HeroProps) {
+  const [copied, setCopied] = useState(false);
   const lens = PROFILE.lenses[activeTrack];
+  const headline = HEADLINE_BY_TRACK[activeTrack];
 
-  const copyText = async (value: string, field: 'email' | 'phone') => {
+  const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(value);
-      setCopiedField(field);
-      setTimeout(() => setCopiedField(null), 1800);
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored if clipboard permissions are restricted
+      // ignore clipboard restriction
     }
   };
 
-  return (
-    <section id="top" className="relative overflow-hidden border-b border-[var(--border-subtle)]">
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-70" />
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-cyan-500/12 blur-3xl" />
+  const findProject = (id: string) => projects.find((p) => p.id === id);
 
-      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        {/* Top Metadata Bar */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+  const highlightCards = [
+    {
+      title: 'Margin Engine',
+      desc: '$1.47 run reconciled to the cent · 0 violations',
+      icon: DollarSign,
+      iconBg: 'bg-[#BAE6FD]',
+      onClick: () => {
+        const p = findProject('margin-payments');
+        if (p) onInspectProject(p);
+      },
+    },
+    {
+      title: 'OpsPilot AI',
+      desc: '92% RCA accuracy on 135 AWS incidents',
+      icon: Bot,
+      iconBg: 'bg-[#DDD6FE]',
+      onClick: () => {
+        const p = findProject('opspilot-aws');
+        if (p) onInspectProject(p);
+      },
+    },
+    {
+      title: 'Solvay5 (LA)',
+      desc: '12 shipped features across 13 PRDs',
+      icon: Rocket,
+      iconBg: 'bg-[#FEF08A]',
+      onClick: () =>
+        document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }),
+    },
+    {
+      title: 'Fusionpact Inc.',
+      desc: '269 vulns caught · -23% deploy time',
+      icon: Server,
+      iconBg: 'bg-[#BBF7D0]',
+      onClick: () =>
+        document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }),
+    },
+    {
+      title: 'ExportSaathi',
+      desc: '10/12 top-5 RAG compliance citations',
+      icon: FileText,
+      iconBg: 'bg-[#FED7AA]',
+      onClick: () => {
+        const p = findProject('exportsaathi-rag');
+        if (p) onInspectProject(p);
+      },
+    },
+    {
+      title: 'Dinevibe',
+      desc: 'Founder · 15 features · -20% rework',
+      icon: Briefcase,
+      iconBg: 'bg-[#FBCFE8]',
+      onClick: () =>
+        document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }),
+    },
+    {
+      title: 'Enduraverse 2.0',
+      desc: 'Hackathon Winner · Rs. 50,000 prize',
+      icon: Trophy,
+      iconBg: 'bg-[#FDE047]',
+      onClick: () =>
+        document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' }),
+    },
+    {
+      title: 'Build for Good',
+      desc: 'Hackathon Winner · MacBook M1 Pro',
+      icon: Cpu,
+      iconBg: 'bg-[#A7F3D0]',
+      onClick: () =>
+        document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' }),
+    },
+  ];
+
+  return (
+    <section
+      id="top"
+      className="border-b-2 border-[var(--border-ink)] px-4 py-8 sm:px-6 lg:px-8 lg:py-10"
+    >
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12 lg:items-start">
+        {/* Left Main Column */}
+        <div className="lg:col-span-6">
+          {/* Status + Badge Row */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+              <span className="h-2.5 w-2.5 rounded-full border border-[#18181B] bg-[#74E39A]" />
+              {PROFILE.name} · {PROFILE.location}
             </span>
-            <span>Open to 2027 SDE / AI / Product Roles</span>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#18181B] bg-[#F6D860] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#18181B] shadow-[2px_2px_0_var(--shadow-ink)]">
+              <Trophy className="h-3 w-3" />
+              2× HACKATHON WINNER
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-cyan-400" />
-              {PROFILE.location}
+          {/* Heavy Neo-Brutalist Display Headline */}
+          <h1 className="mt-5 font-display text-4xl font-black uppercase leading-[0.98] tracking-tight sm:text-5xl">
+            <span className="block">{headline.line1}</span>
+            <span className="block">{headline.line2}</span>
+            <span className="mt-1.5 flex flex-wrap items-center gap-2.5">
+              <span>{headline.line3Prefix}</span>
+              <span className="inline-block border-2 border-[#18181B] bg-[#F6D860] px-2.5 py-0.5 text-[#18181B] shadow-[3px_3px_0_var(--shadow-ink)]">
+                {headline.highlight}
+              </span>
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <GraduationCap className="h-3.5 w-3.5 text-cyan-400" />
-              PDEU B.Tech CS · CGPA {PROFILE.education.cgpa} ({PROFILE.education.graduation})
-            </span>
+          </h1>
+
+          {/* Summary */}
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            {lens.summary}
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenAddModal('project')}
+              className="brutal-btn inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#F6D860] px-4 py-2.5 text-sm font-bold text-[#18181B]"
+            >
+              <Plus className="h-4 w-4" />
+              Add Project / Role
+            </button>
+
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="brutal-btn inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold"
+            >
+              {copied ? (
+                <Check className="h-4 w-4 text-emerald-600" />
+              ) : (
+                <Mail className="h-4 w-4" />
+              )}
+              <span>{copied ? 'Copied Email!' : 'Contact'}</span>
+              <Copy className="h-3 w-3 opacity-60" />
+            </button>
+          </div>
+
+          {/* Striped Yellow Workbench Card (Inspired by DROP ANYTHING) */}
+          <div className="striped-yellow mt-6 rounded-2xl border-2 border-[#18181B] p-5 text-[#18181B] shadow-[4px_4px_0_var(--shadow-ink)]">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#18181B] bg-white shadow-[2px_2px_0_#18181B]">
+                <Plus className="h-6 w-6 stroke-[2.5]" />
+              </div>
+
+              <span className="rounded-md border-2 border-[#18181B] bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0_#18181B]">
+                Interactive Workbench
+              </span>
+            </div>
+
+            <h2 className="mt-4 font-display text-2xl font-black uppercase tracking-tight">
+              Launch Simulators or Add Work
+            </h2>
+            <p className="mt-1 text-xs font-medium text-[#27272A] sm:text-sm">
+              Test live architecture demos for Margin &amp; OpsPilot, switch career lenses, or add your own entries.
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  const p = findProject('margin-payments');
+                  if (p) onInspectProject(p);
+                }}
+                className="brutal-btn inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#18181B] px-3.5 py-2 text-xs font-bold text-white"
+              >
+                Run Margin $1.47 Demo
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const p = findProject('opspilot-aws');
+                  if (p) onInspectProject(p);
+                }}
+                className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-[#18181B]"
+              >
+                OpsPilot 92% RCA
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onSelectTrack(activeTrack === 'all' ? 'ai' : 'all')}
+                className="brutal-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-2 font-mono text-xs font-bold text-[#18181B]"
+              >
+                Lens: {lens.label}
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Career Lens Switcher */}
-        <div className="mb-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-2 backdrop-blur-md">
-          <div className="mb-2 flex items-center justify-between px-2 pt-1">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
-              <Layers className="h-3.5 w-3.5 text-cyan-400" />
-              Interactive Career Lens — Switch perspective
+        {/* Right Column: Featured Banner + 2x4 Highlight Grid (Inspired by Sponsor Grid) */}
+        <div className="lg:col-span-6">
+          {/* Top Full-Width Credential Banner */}
+          <a
+            href="#achievements"
+            className="brutal-interactive flex items-center gap-3 rounded-xl px-4 py-3"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-2 border-[#18181B] bg-[#18181B] font-mono text-xs font-bold text-[#F6D860]">
+              RP
             </span>
-            <span className="hidden font-mono text-[11px] text-cyan-400 sm:inline">
-              {lens.badge}
+            <div className="min-w-0 flex-1 text-xs sm:text-sm">
+              <span className="font-mono font-bold uppercase tracking-wide">
+                PDEU Gandhinagar
+              </span>
+              <span className="text-[var(--text-secondary)]">
+                {' '}
+                · B.Tech CS (Expected May 2027) · CGPA {PROFILE.education.cgpa}
+              </span>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0" />
+          </a>
+
+          {/* Grid Header */}
+          <div className="mt-5 mb-2.5 flex items-center justify-between">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-secondary)]">
+              Featured Projects, Roles &amp; Wins
+            </span>
+            <span className="font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
+              Click any card →
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-            {TRACK_OPTIONS.map((option) => {
-              const active = activeTrack === option.id;
+
+          {/* 2x4 Crisp White Neo-Brutalist Cards */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {highlightCards.map((card) => {
+              const Icon = card.icon;
               return (
                 <button
-                  key={option.id}
+                  key={card.title}
                   type="button"
-                  onClick={() => onSelectTrack(option.id)}
-                  className={`cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-all ${
-                    active
-                      ? 'border-cyan-500/50 bg-cyan-500/12 shadow-sm'
-                      : 'border-transparent bg-[var(--bg-elevated)]/60 hover:border-[var(--border-subtle)]'
-                  }`}
+                  onClick={card.onClick}
+                  className="brutal-interactive group flex cursor-pointer items-center justify-between gap-3 rounded-xl p-3.5 text-left"
                 >
-                  <div
-                    className={`text-xs font-semibold sm:text-sm ${
-                      active ? 'text-cyan-400' : 'text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {option.label}
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-[#18181B] text-[#18181B] ${card.iconBg}`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <div className="font-display text-sm font-extrabold leading-tight">
+                        {card.title}
+                      </div>
+                      <div className="mt-1 text-xs leading-snug text-[var(--text-secondary)]">
+                        {card.desc}
+                      </div>
+                    </div>
                   </div>
-                  <div className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
-                    {option.sub}
-                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text-primary)]" />
                 </button>
               );
             })}
           </div>
-        </div>
 
-        {/* Main Hero Content */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <div className="mb-3 inline-flex items-center gap-1.5 font-mono text-xs text-cyan-400">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>{PROFILE.name}</span>
-              <span className="text-[var(--text-secondary)]">/</span>
-              <span className="text-[var(--text-secondary)]">@{PROFILE.handle}</span>
-            </div>
-
-            <h1 className="text-3xl font-bold tracking-tight sm:text-5xl sm:leading-[1.1]">
-              {lens.headline}
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              {lens.summary}
-            </p>
-
-            {/* Primary Actions & Contacts */}
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:bg-cyan-400"
-              >
-                Explore Projects
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium transition-colors hover:border-cyan-500/40"
-              >
-                <GitHubIcon className="h-4 w-4" />
-                GitHub
-              </a>
-
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium transition-colors hover:border-cyan-500/40"
-              >
-                <LinkedInIcon className="h-4 w-4 text-sky-400" />
-                LinkedIn
-              </a>
-
-              <button
-                type="button"
-                onClick={() => copyText(PROFILE.email, 'email')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-cyan-500/40 hover:text-[var(--text-primary)]"
-              >
-                {copiedField === 'email' ? (
-                  <Check className="h-4 w-4 text-emerald-400" />
-                ) : (
-                  <Mail className="h-4 w-4" />
-                )}
-                <span className="font-mono text-xs">
-                  {copiedField === 'email' ? 'Copied email!' : PROFILE.email}
-                </span>
-                <Copy className="h-3 w-3 opacity-60" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => copyText(PROFILE.phone, 'phone')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-cyan-500/40 hover:text-[var(--text-primary)]"
-              >
-                {copiedField === 'phone' ? (
-                  <Check className="h-4 w-4 text-emerald-400" />
-                ) : (
-                  <Phone className="h-4 w-4" />
-                )}
-                <span className="font-mono text-xs">
-                  {copiedField === 'phone' ? 'Copied!' : PROFILE.phone}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          {/* Dynamic KPI Grid */}
-          <div className="grid grid-cols-2 gap-3 lg:col-span-4">
-            {lens.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-4 transition-colors hover:border-cyan-500/35"
-              >
-                <div className="font-mono text-2xl font-bold text-cyan-400 sm:text-3xl">
-                  {metric.value}
-                </div>
-                <div className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
-                  {metric.label}
-                </div>
-                <div className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
-                  {metric.hint}
+          {/* 4-Metric Strip Below Grid */}
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {lens.metrics.map((m) => (
+              <div key={m.label} className="brutal-card-sm rounded-xl p-3">
+                <div className="font-mono text-lg font-extrabold">{m.value}</div>
+                <div className="text-[11px] font-semibold leading-tight text-[var(--text-secondary)]">
+                  {m.label}
                 </div>
               </div>
             ))}
